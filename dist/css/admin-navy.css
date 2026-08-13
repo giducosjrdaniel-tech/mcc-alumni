@@ -1,0 +1,341 @@
+/* Navy Blue Theme for Admin Panel */
+
+/* Fixed Header and Sidebar */
+.main-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+}
+
+.content-wrapper {
+  margin-top: 50px !important;
+  margin-left: 230px !important;
+}
+
+.sidebar {
+  position: fixed !important;
+  left: 0 !important;
+  top: 50px !important;
+  width: 230px !important;
+  height: calc(100vh - 50px) !important;
+  overflow-y: auto !important;
+  z-index: 900 !important;
+}
+
+body.sidebar-collapse .content-wrapper {
+  margin-left: 0 !important;
+}
+
+body.sidebar-collapse .sidebar {
+  margin-left: -230px !important;
+}
+
+/* Main Header */
+.main-header {
+  background: linear-gradient(to right, #001f3f, #003d7a) !important;
+  color: white !important;
+}
+
+.main-header .navbar {
+  background: linear-gradient(to right, #001f3f, #003d7a) !important;
+}
+
+.main-header .logo {
+  background: linear-gradient(to right, #001a2e, #00284a) !important;
+  color: white !important;
+}
+
+.main-header .logo-mini {
+  color: white !important;
+}
+
+.main-header .logo-lg {
+  color: white !important;
+}
+
+/* Navbar Links */
+.navbar-custom-menu .nav-link,
+.navbar-custom-menu a {
+  color: white !important;
+}
+
+.navbar-custom-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #e0e0e0 !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: #f5f5f5 !important;
+}
+
+.sidebar-menu > li > a,
+.sidebar-menu > li.active > a {
+  color: #333 !important;
+}
+
+.sidebar-menu > li:hover > a,
+.sidebar-menu > li.active > a {
+  background-color: #001f3f !important;
+  color: white !important;
+}
+
+.sidebar-menu > li.treeview > a:hover,
+.sidebar-menu > li.treeview.menu-open > a {
+  background-color: #001f3f !important;
+  color: white !important;
+}
+
+.sidebar-menu > li > a:hover {
+  background-color: #001f3f !important;
+  color: white !important;
+}
+
+/* Sidebar Sub-menu */
+.treeview-menu > li > a,
+.treeview-menu > li.active > a {
+  color: #555 !important;
+}
+
+.treeview-menu > li:hover > a,
+.treeview-menu > li.active > a {
+  background-color: #e0e0e0 !important;
+  color: #001f3f !important;
+}
+
+/* Content Header */
+.content-header {
+  background-color: #f5f5f5 !important;
+}
+
+.content-header h1 {
+  color: #001f3f !important;
+}
+
+/* Box Headers */
+.box-header {
+  background-color: #001f3f !important;
+  color: white !important;
+}
+
+.box-header.with-border {
+  border-bottom-color: #001a2e !important;
+}
+
+.box-header.collapsed-box {
+  background-color: #001f3f !important;
+}
+
+/* Box Titles */
+.box-title {
+  color: white !important;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #001f3f !important;
+  border-color: #001a2e !important;
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary.active {
+  background-color: #003d7a !important;
+  border-color: #001a2e !important;
+}
+
+.btn-navy {
+  background-color: #001f3f !important;
+  color: white !important;
+  border-color: #001a2e !important;
+}
+
+.btn-navy:hover {
+  background-color: #003d7a !important;
+  color: white !important;
+}
+
+/* Table Headers */
+.table thead > tr > th {
+  background-color: #001f3f !important;
+  color: black !important;
+  border-color: #001a2e !important;
+}
+
+.table > thead > tr > th {
+  border-bottom-color: #001a2e !important;
+}
+
+/* DataTables Headers */
+table.dataTable thead > tr > th,
+table.dataTable thead > tr > td {
+  color: black !important;
+}
+
+table.dataTable thead .sorting::before,
+table.dataTable thead .sorting::after,
+table.dataTable thead .sorting_asc::before,
+table.dataTable thead .sorting_asc::after,
+table.dataTable thead .sorting_desc::before,
+table.dataTable thead .sorting_desc::after {
+  color: black !important;
+}
+
+/* DataTables Body */
+table.dataTable tbody > tr > th,
+table.dataTable tbody > tr > td {
+  color: black !important;
+}
+
+/* Active States */
+.active {
+  background-color: #001f3f !important;
+  color: white !important;
+}
+
+/* Badges */
+.badge-primary {
+  background-color: #001f3f !important;
+}
+
+/* Alerts */
+.alert-info {
+  background-color: #d1ecf1 !important;
+  border-color: #bee5eb !important;
+  color: #0c5460 !important;
+}
+
+/* Form Focus */
+.form-control:focus {
+  border-color: #001f3f !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 31, 63, 0.25) !important;
+}
+
+/* Dropdown Menu */
+.dropdown-menu > .active > a {
+  background-color: #001f3f !important;
+}
+
+.dropdown-menu > li > a:hover {
+  background-color: #e0e0e0 !important;
+  color: #001f3f !important;
+}
+
+/* User Panel */
+.user-panel {
+  border-bottom-color: #e0e0e0 !important;
+}
+
+.user-panel > .info > p {
+  color: #333 !important;
+}
+
+/* Info Boxes */
+.info-box {
+  background-color: #f9f9f9 !important;
+}
+
+/* Lock Icon */
+.navbar-toggle {
+  color: white !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.navbar-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #ffffff !important;
+  color: #333 !important;
+}
+
+.modal-header {
+  background-color: #001f3f !important;
+  color: white !important;
+  border-bottom-color: #001a2e !important;
+}
+
+.modal-title {
+  color: white !important;
+}
+
+.modal-body {
+  background-color: #ffffff !important;
+  color: #333 !important;
+}
+
+.modal-body label {
+  color: #333 !important;
+}
+
+.modal-body .form-control {
+  background-color: #ffffff !important;
+  color: #333 !important;
+  border-color: #ddd !important;
+}
+
+.modal-body .form-control:focus {
+  background-color: #ffffff !important;
+  color: #333 !important;
+  border-color: #001f3f !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 31, 63, 0.25) !important;
+}
+
+.modal-body select {
+  background-color: #ffffff !important;
+  color: #333 !important;
+  border-color: #ddd !important;
+}
+
+.modal-body select:focus {
+  background-color: #ffffff !important;
+  color: #333 !important;
+  border-color: #001f3f !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 31, 63, 0.25) !important;
+}
+
+.modal-body .form-text {
+  color: #666 !important;
+}
+
+.modal-body small {
+  color: #666 !important;
+}
+
+.modal-footer {
+  background-color: #f5f5f5 !important;
+  border-top-color: #ddd !important;
+}
+
+/* Forms in General */
+.form-control {
+  background-color: #ffffff !important;
+  color: #333 !important;
+  border-color: #ddd !important;
+}
+
+.form-control:focus {
+  background-color: #ffffff !important;
+  color: #333 !important;
+  border-color: #001f3f !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 31, 63, 0.25) !important;
+}
+
+.form-group label {
+  color: #333 !important;
+}
+
+/* Box Content */
+.box-body {
+  background-color: #ffffff !important;
+  color: #333 !important;
+}
+
+.box-body label {
+  color: #333 !important;
+}
+

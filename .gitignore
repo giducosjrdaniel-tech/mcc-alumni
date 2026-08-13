@@ -1,0 +1,11 @@
+
+
+# Ignore compiled binaries and build directories
+!.includes/config.php
+
+
+
+
+.codegpt
+
+.qodo
