@@ -22,3 +22,6 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Legacy site: real credentials live beside the placeholder configs.
+old-site/**/config.local.php
