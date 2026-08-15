@@ -28,6 +28,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn ($request) => $request->is('admin', 'admin/*')
             ? route('admin.login')
             : route('login'));
+
+        // And the mirror image: someone already signed in who opens a sign-in
+        // screen belongs on their own landing spot. Without this, Laravel falls
+        // back to the first route named "dashboard" or "home" -- and "home" here
+        // is the public marketing page, so signed-in admins opening
+        // /admin/login were bounced out to the public site.
+        $middleware->redirectUsersTo(fn ($request) => $request->is('admin', 'admin/*')
+            ? route('admin.dashboard')
+            : route('portal.feed'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
