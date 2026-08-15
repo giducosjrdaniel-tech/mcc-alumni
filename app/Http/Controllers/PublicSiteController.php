@@ -28,8 +28,6 @@ class PublicSiteController extends Controller
             'events' => Event::latest('id')->limit(6)->get(),
             'jobs' => Job::active()->latest('id')->limit(6)->get(),
             'latestBuild' => AppVersion::latest('id')->first(),
-            // Thumbnail strip in the landing page footer, as the legacy site had.
-            'footerGalleries' => Gallery::latest('id')->limit(6)->get(),
         ]);
     }
 

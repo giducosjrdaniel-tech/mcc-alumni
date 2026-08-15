@@ -1,43 +1,59 @@
-@extends('layouts.public')
+@extends('layouts.homepage')
 
 @section('title', 'Careers')
 
 @section('content')
-    <section class="hero" style="padding:48px 0">
-        <div class="container clearfix">
-            <h1 class="pull-left" style="margin:0">Career Opportunities</h1>
-            <form method="GET" class="pull-right form-inline" style="margin-top:6px">
-                <input type="text" name="q" class="form-control" placeholder="Role or company…" value="{{ $filters['q'] ?? '' }}">
-                <button class="btn btn-warning">Search</button>
-            </form>
-        </div>
-    </section>
+    @include('partials.page-header', ['heading' => 'Job Posting', 'current' => 'Careers'])
 
-    <section class="section">
+    <div class="container-xxl py-5">
         <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center px-3">JOBS</h6>
+                <h1 class="mb-5">Career Opportunities</h1>
+            </div>
+
+            <form method="GET" class="row g-2 justify-content-center mb-5">
+                <div class="col-md-6">
+                    <input type="text" name="q" class="form-control border-0 bg-light px-4" style="height:55px"
+                           placeholder="Role or company…" value="{{ $filters['q'] ?? '' }}">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary px-4" style="height:55px">Search</button>
+                </div>
+            </form>
+
             @forelse ($jobs as $job)
-                <div class="card-tile">
-                    <div class="body">
-                        <div class="row">
-                            <div class="col-sm-1 col-xs-2">
-                                <img src="{{ $job->logo_url_full }}" width="52" height="52"
-                                     style="border-radius:6px;object-fit:cover" alt="">
+                <div class="card border-0 shadow-sm mb-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="card-body">
+                        <div class="row align-items-center g-3">
+                            <div class="col-auto">
+                                <img src="{{ $job->logo_url_full }}" width="60" height="60"
+                                     style="border-radius:8px;object-fit:cover" alt="{{ $job->company_name }}">
                             </div>
-                            <div class="col-sm-8 col-xs-10">
-                                <h4 style="margin:0 0 4px">
-                                    <a href="{{ route('jobs.show', $job) }}" style="color:#1b3a5c">{{ $job->job_title }}</a>
-                                </h4>
-                                <p class="text-muted" style="margin:0">
+                            <div class="col">
+                                <h5 class="mb-1">
+                                    <a href="{{ route('jobs.show', $job) }}"
+                                       class="text-decoration-none text-dark">{{ $job->job_title }}</a>
+                                </h5>
+                                <p class="text-muted mb-2">
                                     {{ $job->company_name }}
-                                    @if ($job->location) · <i class="fa fa-map-marker"></i> {{ $job->location }} @endif
+                                    @if ($job->location)
+                                        · <i class="fa fa-map-marker-alt me-1"></i>{{ $job->location }}
+                                    @endif
                                 </p>
-                                <p style="margin:6px 0 0">
-                                    @if ($job->work_time)<span class="label label-info">{{ $job->work_time }}</span>@endif
-                                    @if ($job->salary_range)<span class="label label-success">{{ $job->salary_range }}</span>@endif
-                                    @if ($job->job_categories)<span class="label label-default">{{ $job->job_categories }}</span>@endif
-                                </p>
+                                <div>
+                                    @if ($job->work_time)
+                                        <span class="badge bg-info">{{ $job->work_time }}</span>
+                                    @endif
+                                    @if ($job->salary_range)
+                                        <span class="badge bg-success">{{ $job->salary_range }}</span>
+                                    @endif
+                                    @if ($job->job_categories)
+                                        <span class="badge bg-secondary">{{ $job->job_categories }}</span>
+                                    @endif
+                                </div>
                             </div>
-                            <div class="col-sm-3 text-right">
+                            <div class="col-md-auto text-md-end">
                                 <a href="{{ route('jobs.show', $job) }}" class="btn btn-primary">View Role</a>
                             </div>
                         </div>
@@ -47,7 +63,9 @@
                 <p class="text-center text-muted">No open positions right now.</p>
             @endforelse
 
-            {{ $jobs->links() }}
+            <div class="d-flex justify-content-center mt-5">
+                {{ $jobs->links('pagination::bootstrap-5') }}
+            </div>
         </div>
-    </section>
+    </div>
 @endsection

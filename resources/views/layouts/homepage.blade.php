@@ -20,9 +20,10 @@
     <link rel="stylesheet" href="{{ asset('assets/homepage/lib/owlcarousel/assets/owl.carousel.min.css') }}">
 
     {{--
-        Bootstrap 5, bundled with the landing-page template. The rest of the
-        public site still runs on the Bootstrap 3 in layouts/public.blade.php,
-        which is why this page carries its own layout rather than sharing one.
+        Bootstrap 5, bundled with the landing-page template under
+        public/assets/homepage/ -- which is what this layout is named after.
+        It is the layout for the whole public site, not just the landing page;
+        the Bootstrap 3 layouts/public.blade.php it replaced is gone.
     --}}
     <link rel="stylesheet" href="{{ asset('assets/homepage/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/homepage/css/style.css') }}">

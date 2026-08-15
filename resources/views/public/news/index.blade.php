@@ -1,42 +1,58 @@
-@extends('layouts.public')
+@extends('layouts.homepage')
 
 @section('title', 'News')
 
 @section('content')
-    <section class="hero" style="padding:48px 0">
-        <div class="container clearfix">
-            <h1 class="pull-left" style="margin:0">News &amp; Announcements</h1>
-            <form method="GET" class="pull-right form-inline" style="margin-top:6px">
-                <input type="text" name="q" class="form-control" placeholder="Search news…" value="{{ $filters['q'] ?? '' }}">
-                <button class="btn btn-warning">Search</button>
-            </form>
-        </div>
-    </section>
+    @include('partials.page-header', ['heading' => 'News'])
 
-    <section class="section">
+    <div class="container-xxl py-5">
         <div class="container">
-            <div class="row">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center px-3">News</h6>
+                <h1 class="mb-5">News &amp; Announcements</h1>
+            </div>
+
+            <form method="GET" class="row g-2 justify-content-center mb-5">
+                <div class="col-md-6">
+                    <input type="text" name="q" class="form-control border-0 bg-light px-4" style="height:55px"
+                           placeholder="Search news…" value="{{ $filters['q'] ?? '' }}">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary px-4" style="height:55px">Search</button>
+                </div>
+            </form>
+
+            <div class="row g-4">
                 @forelse ($news as $article)
-                    <div class="col-md-4 col-sm-6">
-                        <div class="card-tile">
-                            <a href="{{ route('news.show', $article) }}"><img src="{{ $article->image_url_full }}" alt=""></a>
-                            <div class="body">
-                                <h4><a href="{{ route('news.show', $article) }}" style="color:#1b3a5c">{{ $article->news_title }}</a></h4>
-                                <p class="text-muted small">
-                                    {{ $article->news_created }}
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <a href="{{ route('news.show', $article) }}">
+                                <img src="{{ $article->image_url_full }}" class="card-img-top"
+                                     style="height:200px;object-fit:cover" alt="{{ $article->news_title }}">
+                            </a>
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <a href="{{ route('news.show', $article) }}"
+                                       class="text-decoration-none text-dark">{{ $article->news_title }}</a>
+                                </h5>
+                                <p class="text-muted small mb-2">
+                                    <i class="fa fa-calendar me-1"></i>{{ $article->news_created }}
                                     @if ($article->news_author) · by {{ $article->news_author }} @endif
                                 </p>
-                                <p>{{ $article->excerpt }}</p>
-                                <a href="{{ route('news.show', $article) }}" class="btn btn-sm btn-default">Read more</a>
+                                <p class="mb-3">{{ $article->excerpt }}</p>
+                                <a href="{{ route('news.show', $article) }}"
+                                   class="btn btn-sm btn-outline-primary">Read more</a>
                             </div>
                         </div>
                     </div>
                 @empty
-                    <div class="col-xs-12 text-center text-muted">No articles found.</div>
+                    <div class="col-12 text-center text-muted">No articles found.</div>
                 @endforelse
             </div>
 
-            {{ $news->links() }}
+            <div class="d-flex justify-content-center mt-5">
+                {{ $news->links('pagination::bootstrap-5') }}
+            </div>
         </div>
-    </section>
+    </div>
 @endsection

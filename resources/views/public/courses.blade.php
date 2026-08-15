@@ -1,22 +1,25 @@
-@extends('layouts.public')
+@extends('layouts.homepage')
 
 @section('title', 'Courses')
 
 @section('content')
-    <section class="hero" style="padding:48px 0">
-        <div class="container"><h1 style="margin:0">Programs Offered</h1></div>
-    </section>
+    @include('partials.page-header', ['heading' => 'Courses'])
 
-    <section class="section">
+    <div class="container-xxl py-5">
         <div class="container">
-            <div class="row">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center px-3">COURSES</h6>
+                <h1 class="mb-5">Programs Offered</h1>
+            </div>
+
+            <div class="row g-4">
                 @forelse ($courses as $course)
-                    <div class="col-md-4 col-sm-6">
-                        <div class="card-tile">
-                            <div class="body">
-                                <span class="label label-primary">{{ $course->courCode ?: 'Program' }}</span>
-                                <h4 style="margin-top:8px">{{ $course->course_name }}</h4>
-                                <p class="text-muted small" style="margin:0">
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-primary">{{ $course->courCode ?: 'Program' }}</span>
+                                <h5 class="card-title mt-3">{{ $course->course_name }}</h5>
+                                <p class="text-muted small mb-0">
                                     {{ $course->department ?: 'General' }} ·
                                     {{ number_format($course->alumni_count) }} graduate(s)
                                 </p>
@@ -24,9 +27,9 @@
                         </div>
                     </div>
                 @empty
-                    <div class="col-xs-12 text-center text-muted">No programs listed yet.</div>
+                    <div class="col-12 text-center text-muted">No programs listed yet.</div>
                 @endforelse
             </div>
         </div>
-    </section>
+    </div>
 @endsection

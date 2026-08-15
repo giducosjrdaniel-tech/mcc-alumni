@@ -1,64 +1,71 @@
-@extends('layouts.public')
+@extends('layouts.homepage')
 
 @section('title', $event->event_title)
 
 @section('content')
-    <section class="section">
+    @include('partials.page-header', [
+        'heading' => 'Event',
+        'parent' => ['label' => 'Event', 'url' => route('events.index')],
+        'current' => Str::limit($event->event_title, 40),
+    ])
+
+    <div class="container-xxl py-5">
         <div class="container">
-            <div class="row">
-                <div class="col-md-8">
-                    <ol class="breadcrumb">
-                        <li><a href="{{ route('home') }}">Home</a></li>
-                        <li><a href="{{ route('events.index') }}">Events</a></li>
-                        <li class="active">{{ Str::limit($event->event_title, 40) }}</li>
-                    </ol>
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <h1 class="mb-3">{{ $event->event_title }}</h1>
 
-                    <h1 style="margin-top:0;font-weight:700">{{ $event->event_title }}</h1>
-
-                    <img src="{{ $event->image_url_full }}" class="img-responsive"
-                         style="border-radius:6px;margin:18px 0;width:100%;max-height:420px;object-fit:cover" alt="">
+                    <img src="{{ $event->image_url_full }}" class="img-fluid rounded my-4"
+                         style="width:100%;max-height:420px;object-fit:cover" alt="{{ $event->event_title }}">
 
                     <div style="font-size:16px;line-height:1.7">{!! $event->event_description !!}</div>
 
                     @auth
-                        <p style="margin-top:26px">
-                            <a href="{{ route('portal.events.show', $event) }}" class="btn btn-primary">
-                                <i class="fa fa-check"></i> RSVP in the portal
-                            </a>
-                        </p>
+                        <a href="{{ route('portal.events.show', $event) }}" class="btn btn-primary mt-4">
+                            <i class="fa fa-check me-2"></i>RSVP in the portal
+                        </a>
                     @else
-                        <div class="alert alert-info" style="margin-top:26px">
+                        <div class="alert alert-info mt-4">
                             <a href="{{ route('login') }}">Sign in</a> to let the organisers know you are attending.
                         </div>
                     @endauth
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card-tile">
-                        <div class="body">
-                            <h4 style="margin-top:0">Event Details</h4>
-                            <p><i class="fa fa-calendar"></i> <strong>Date</strong><br>{{ $event->event_date }}</p>
-                            <p><i class="fa fa-map-marker"></i> <strong>Venue</strong><br>{{ $event->event_venue ?: 'To be announced' }}</p>
-                            <p><i class="fa fa-user"></i> <strong>Organizer</strong><br>{{ $event->event_author ?: 'Alumni Office' }}</p>
-                            <p class="text-muted small" style="margin:0">
-                                <i class="fa fa-eye"></i> {{ number_format($event->views) }} views
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Event Details</h5>
+                            <p class="mb-2">
+                                <i class="fa fa-calendar me-2"></i><strong>Date</strong><br>{{ $event->event_date }}
+                            </p>
+                            <p class="mb-2">
+                                <i class="fa fa-map-marker-alt me-2"></i><strong>Venue</strong><br>
+                                {{ $event->event_venue ?: 'To be announced' }}
+                            </p>
+                            <p class="mb-2">
+                                <i class="fa fa-user me-2"></i><strong>Organizer</strong><br>
+                                {{ $event->event_author ?: 'Alumni Office' }}
+                            </p>
+                            <p class="text-muted small mb-0">
+                                <i class="fa fa-eye me-1"></i>{{ number_format($event->views) }} views
                             </p>
                         </div>
                     </div>
 
-                    <h4>Other Events</h4>
+                    <h4 class="mb-3">Other Events</h4>
                     @foreach ($related as $item)
-                        <div class="card-tile">
-                            <div class="body">
-                                <h4 style="font-size:15px">
-                                    <a href="{{ route('events.show', $item) }}" style="color:#1b3a5c">{{ $item->event_title }}</a>
-                                </h4>
-                                <p class="text-muted small" style="margin:0">{{ $item->event_date }}</p>
+                        <div class="card border-0 shadow-sm mb-3">
+                            <div class="card-body py-3">
+                                <h6 class="mb-1">
+                                    <a href="{{ route('events.show', $item) }}"
+                                       class="text-decoration-none text-dark">{{ $item->event_title }}</a>
+                                </h6>
+                                <p class="text-muted small mb-0">{{ $item->event_date }}</p>
                             </div>
                         </div>
                     @endforeach
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 @endsection

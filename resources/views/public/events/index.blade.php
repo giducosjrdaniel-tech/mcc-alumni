@@ -1,41 +1,59 @@
-@extends('layouts.public')
+@extends('layouts.homepage')
 
 @section('title', 'Events')
 
 @section('content')
-    <section class="hero" style="padding:48px 0">
-        <div class="container clearfix">
-            <h1 class="pull-left" style="margin:0">Alumni Events</h1>
-            <form method="GET" class="pull-right form-inline" style="margin-top:6px">
-                <input type="text" name="q" class="form-control" placeholder="Search events…" value="{{ $filters['q'] ?? '' }}">
-                <button class="btn btn-warning">Search</button>
-            </form>
-        </div>
-    </section>
+    @include('partials.page-header', ['heading' => 'Event'])
 
-    <section class="section">
+    <div class="container-xxl py-5">
         <div class="container">
-            <div class="row">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center px-3">EVENT</h6>
+                <h1 class="mb-5">Alumni Events</h1>
+            </div>
+
+            <form method="GET" class="row g-2 justify-content-center mb-5">
+                <div class="col-md-6">
+                    <input type="text" name="q" class="form-control border-0 bg-light px-4" style="height:55px"
+                           placeholder="Search events…" value="{{ $filters['q'] ?? '' }}">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary px-4" style="height:55px">Search</button>
+                </div>
+            </form>
+
+            <div class="row g-4">
                 @forelse ($events as $event)
-                    <div class="col-md-4 col-sm-6">
-                        <div class="card-tile">
-                            <a href="{{ route('events.show', $event) }}"><img src="{{ $event->image_url_full }}" alt=""></a>
-                            <div class="body">
-                                <h4><a href="{{ route('events.show', $event) }}" style="color:#1b3a5c">{{ $event->event_title }}</a></h4>
-                                <p class="text-muted small">
-                                    <i class="fa fa-calendar"></i> {{ $event->event_date }}<br>
-                                    @if ($event->event_venue)<i class="fa fa-map-marker"></i> {{ $event->event_venue }}@endif
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <a href="{{ route('events.show', $event) }}">
+                                <img src="{{ $event->image_url_full }}" class="card-img-top"
+                                     style="height:200px;object-fit:cover" alt="{{ $event->event_title }}">
+                            </a>
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <a href="{{ route('events.show', $event) }}"
+                                       class="text-decoration-none text-dark">{{ $event->event_title }}</a>
+                                </h5>
+                                <p class="text-muted small mb-3">
+                                    <i class="fa fa-calendar me-1"></i>{{ $event->event_date }}
+                                    @if ($event->event_venue)
+                                        <br><i class="fa fa-map-marker-alt me-1"></i>{{ $event->event_venue }}
+                                    @endif
                                 </p>
-                                <a href="{{ route('events.show', $event) }}" class="btn btn-sm btn-default">Details</a>
+                                <a href="{{ route('events.show', $event) }}"
+                                   class="btn btn-sm btn-outline-primary">Details</a>
                             </div>
                         </div>
                     </div>
                 @empty
-                    <div class="col-xs-12 text-center text-muted">No events found.</div>
+                    <div class="col-12 text-center text-muted">No events found.</div>
                 @endforelse
             </div>
 
-            {{ $events->links() }}
+            <div class="d-flex justify-content-center mt-5">
+                {{ $events->links('pagination::bootstrap-5') }}
+            </div>
         </div>
-    </section>
+    </div>
 @endsection

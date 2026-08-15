@@ -1,59 +1,58 @@
-@extends('layouts.public')
+@extends('layouts.homepage')
 
 @section('title', $news->news_title)
 
 @section('content')
-    <section class="section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8">
-                    <ol class="breadcrumb">
-                        <li><a href="{{ route('home') }}">Home</a></li>
-                        <li><a href="{{ route('news.index') }}">News</a></li>
-                        <li class="active">{{ Str::limit($news->news_title, 40) }}</li>
-                    </ol>
+    @include('partials.page-header', [
+        'heading' => 'News',
+        'parent' => ['label' => 'News', 'url' => route('news.index')],
+        'current' => Str::limit($news->news_title, 40),
+    ])
 
-                    <h1 style="margin-top:0;font-weight:700">{{ $news->news_title }}</h1>
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <h1 class="mb-3">{{ $news->news_title }}</h1>
                     <p class="text-muted">
-                        {{ $news->news_created }}
+                        <i class="fa fa-calendar me-1"></i>{{ $news->news_created }}
                         @if ($news->news_author) · by {{ $news->news_author }} @endif
-                        · <i class="fa fa-eye"></i> {{ number_format($news->views) }} views
+                        · <i class="fa fa-eye me-1"></i>{{ number_format($news->views) }} views
                     </p>
 
-                    <img src="{{ $news->image_url_full }}" class="img-responsive"
-                         style="border-radius:6px;margin:18px 0;width:100%;max-height:420px;object-fit:cover" alt="">
+                    <img src="{{ $news->image_url_full }}" class="img-fluid rounded my-4"
+                         style="width:100%;max-height:420px;object-fit:cover" alt="{{ $news->news_title }}">
 
                     <div style="font-size:16px;line-height:1.7">
                         {!! $news->news_description !!}
                     </div>
 
                     @guest
-                        <div class="alert alert-info" style="margin-top:26px">
+                        <div class="alert alert-info mt-4">
                             <a href="{{ route('login') }}">Sign in</a> to like this post and join the discussion.
                         </div>
                     @else
-                        <p style="margin-top:26px">
-                            <a href="{{ route('portal.news.show', $news) }}" class="btn btn-primary">
-                                <i class="fa fa-comments"></i> Discuss in the portal
-                            </a>
-                        </p>
+                        <a href="{{ route('portal.news.show', $news) }}" class="btn btn-primary mt-4">
+                            <i class="fa fa-comments me-2"></i>Discuss in the portal
+                        </a>
                     @endguest
                 </div>
 
-                <div class="col-md-4">
-                    <h4>More News</h4>
+                <div class="col-lg-4">
+                    <h4 class="mb-3">More News</h4>
                     @foreach ($related as $item)
-                        <div class="card-tile">
-                            <div class="body">
-                                <h4 style="font-size:15px">
-                                    <a href="{{ route('news.show', $item) }}" style="color:#1b3a5c">{{ $item->news_title }}</a>
-                                </h4>
-                                <p class="text-muted small" style="margin:0">{{ $item->news_created }}</p>
+                        <div class="card border-0 shadow-sm mb-3">
+                            <div class="card-body py-3">
+                                <h6 class="mb-1">
+                                    <a href="{{ route('news.show', $item) }}"
+                                       class="text-decoration-none text-dark">{{ $item->news_title }}</a>
+                                </h6>
+                                <p class="text-muted small mb-0">{{ $item->news_created }}</p>
                             </div>
                         </div>
                     @endforeach
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 @endsection
