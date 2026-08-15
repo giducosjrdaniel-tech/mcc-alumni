@@ -27,13 +27,9 @@ class PublicSiteController extends Controller
             'news' => News::latest('id')->limit(6)->get(),
             'events' => Event::latest('id')->limit(6)->get(),
             'jobs' => Job::active()->latest('id')->limit(6)->get(),
-            'stats' => [
-                'alumni' => Alumni::count(),
-                'events' => Event::count(),
-                'jobs' => Job::active()->count(),
-                'courses' => Course::count(),
-            ],
             'latestBuild' => AppVersion::latest('id')->first(),
+            // Thumbnail strip in the landing page footer, as the legacy site had.
+            'footerGalleries' => Gallery::latest('id')->limit(6)->get(),
         ]);
     }
 

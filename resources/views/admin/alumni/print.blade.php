@@ -15,7 +15,7 @@
 <body onload="window.print()">
     <div class="report-header clearfix">
         <img src="{{ asset('assets/img/logo.png') }}" alt="" height="52" class="pull-left" style="margin-right:12px">
-        <h3 style="margin:0">Mabini Colleges — Alumni Report</h3>
+        <h3 style="margin:0">Madridejos Community College — Alumni Report</h3>
         <small class="text-muted">Generated {{ now()->format('F j, Y g:i A') }} — {{ number_format($alumni->count()) }} record(s)</small>
     </div>
 

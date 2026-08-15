@@ -97,7 +97,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-5">
-                    <h4 style="color:#fff;margin-top:0">Mabini Colleges Alumni Tracker</h4>
+                    <h4 style="color:#fff;margin-top:0">Madridejos Community College Alumni Tracker</h4>
                     <p>Keeping graduates connected to the college and to each other — news, events, careers and community.</p>
                 </div>
                 <div class="col-md-3">
@@ -116,7 +116,7 @@
                 </div>
             </div>
             <hr style="border-color:#2a4b6d">
-            <p class="text-center" style="margin:0">&copy; {{ date('Y') }} Mabini Colleges. All rights reserved.</p>
+            <p class="text-center" style="margin:0">&copy; {{ date('Y') }} Madridejos Community College. All rights reserved.</p>
         </div>
     </footer>
 

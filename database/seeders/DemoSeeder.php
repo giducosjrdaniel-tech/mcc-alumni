@@ -78,7 +78,7 @@ class DemoSeeder extends Seeder
             ['event_title' => 'General Alumni Assembly'],
             [
                 'event_date' => now()->addMonth()->toDateString(),
-                'event_venue' => 'Mabini Colleges Gymnasium',
+                'event_venue' => 'Madridejos Community College Gymnasium',
                 'event_author' => 'Alumni Office',
                 'event_description' => '<p>Annual assembly and election of association officers.</p>',
                 'event_created' => now()->format('F j, Y H:i:s'),

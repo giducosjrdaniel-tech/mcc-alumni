@@ -48,7 +48,7 @@
 
         <footer class="main-footer">
             <div class="pull-right hidden-xs"><b>Version</b> 2.0</div>
-            <strong>MCC Alumni Tracker</strong> — Mabini Colleges
+            <strong>MCC Alumni Tracker</strong> — Madridejos Community College
         </footer>
     </div>
 

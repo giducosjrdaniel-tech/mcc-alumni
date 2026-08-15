@@ -15,7 +15,7 @@
                 <div class="col-md-8">
                     <h3 style="margin-top:0">Keeping graduates connected</h3>
                     <p>
-                        The Mabini Colleges Alumni Tracker is the college's official system for maintaining
+                        The Madridejos Community College Alumni Tracker is the college's official system for maintaining
                         contact with its graduates. It holds the alumni register, publishes news and events,
                         shares career opportunities, and gathers the tracer-study data the college uses to
                         evaluate its programs.
