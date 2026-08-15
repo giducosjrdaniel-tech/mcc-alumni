@@ -110,8 +110,15 @@ return [
     |
     */
 
+    /*
+     * A malformed MAIL_FROM_ADDRESS makes every send throw RfcComplianceException
+     * before it reaches a transport, which took down registration and password
+     * resets alike. Fall back to a usable address rather than letting one bad
+     * value break all outgoing mail; App\Support\SafeMail logs the mismatch.
+     */
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
+        'address' => filter_var(env('MAIL_FROM_ADDRESS'), FILTER_VALIDATE_EMAIL)
+            ?: 'no-reply@'.(parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST) ?: 'localhost'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 

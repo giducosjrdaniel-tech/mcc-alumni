@@ -6,11 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Mail\AlumniVerificationMail;
 use App\Models\ActivityLog;
 use App\Models\Alumni;
+use App\Support\SafeMail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -128,11 +128,15 @@ class AlumniAuthController extends Controller
             'email_verified' => false,
         ])->save();
 
-        Mail::to($alumni->email)->send(new AlumniVerificationMail($alumni));
+        $sent = SafeMail::send($alumni->email, new AlumniVerificationMail($alumni));
 
+        // The account exists either way, so send them to the verification
+        // screen regardless and be honest about whether the mail went out.
         return redirect()
             ->route('verification.notice', ['email' => $alumni->email])
-            ->with('status', 'We sent a verification code to '.$alumni->email);
+            ->with('status', $sent
+                ? 'We sent a verification code to '.$alumni->email
+                : 'Your account was created, but we could not send the verification email. Use "resend" below, or contact the alumni office.');
     }
 
     // --------------------------------------------------------- verification
@@ -197,7 +201,7 @@ class AlumniAuthController extends Controller
                 'verification_token' => Str::random(64),
             ])->save();
 
-            Mail::to($alumni->email)->send(new AlumniVerificationMail($alumni));
+            SafeMail::send($alumni->email, new AlumniVerificationMail($alumni));
         }
 
         // Always report success so this cannot be used to enumerate accounts.

@@ -5,10 +5,10 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Mail\PasswordResetMail;
 use App\Models\Alumni;
+use App\Support\SafeMail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -41,7 +41,7 @@ class PasswordResetController extends Controller
                 'reset_token_expires_at' => now()->addHour(),
             ])->save();
 
-            Mail::to($alumni->email)->send(new PasswordResetMail($alumni, $token));
+            SafeMail::send($alumni->email, new PasswordResetMail($alumni, $token));
         }
 
         // Same response whether or not the address exists.
